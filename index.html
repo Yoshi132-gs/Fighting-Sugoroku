@@ -1,1 +1,97 @@
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戦闘すごろく | Fighting Sugoroku</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#17243b;--muted:#66758c;--line:#dce4ef;--blue:#477fe8;--green:#239b78;--gold:#e9ad35;--red:#df5b62;--shadow:0 12px 35px #253b5b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:750;background:#eaf0fa;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.gold{background:#fff1cc;color:#805500}.danger{background:#ffe4e5;color:#a32e36}.wrap{max-width:1250px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.brand{font-weight:950;font-size:clamp(22px,4vw,34px);letter-spacing:.02em}.brand span{color:var(--blue)}.tag{font-size:12px;color:var(--muted);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}.home{max-width:760px;margin:7vh auto;text-align:center;padding:38px}.home h1{font-size:clamp(30px,6vw,54px);margin:5px 0}.home p{color:var(--muted);line-height:1.8}.home .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pill{background:#f0f4fa;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:750}.hidden{display:none!important}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.board-panel{padding:12px;min-width:0}.board-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 12px;gap:10px}.board-head h2{margin:0;font-size:20px}.board-scroll{overflow:auto;border-radius:15px;background:linear-gradient(135deg,#f8fbff,#edf4f9);border:1px solid #e3ebf4}.board{display:block;width:100%;min-width:700px;height:auto}.track{fill:none;stroke:#d8e2ed;stroke-width:48;stroke-linecap:round;stroke-linejoin:round}.track-edge{fill:none;stroke:#aebed0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.node{stroke:#fff;stroke-width:3;filter:drop-shadow(0 2px 2px #34445a22)}.node.normal{fill:#fff}.node.l1{fill:#d8eaff}.node.l2{fill:#d8f4e9}.node.l3{fill:#ffe7b4}.node.fork{fill:#f5d8ff}.node.loop{fill:#d9e5ff}.node.goal{fill:#ffd65c}.node-label{font-size:10px;font-weight:850;fill:#34445a;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.pawn{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 2px #0003)}.side{display:flex;flex-direction:column;gap:12px}.side h3{margin:0 0 10px;font-size:16px}.player{padding:10px;border:1px solid var(--line);border-radius:13px;margin:7px 0;background:#fff}.player.active{border:2px solid var(--blue);background:#f3f7ff}.p-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.p-name{font-weight:850}.hp{font-size:13px;font-weight:850;color:#d14b55}.small{font-size:12px;color:var(--muted)}.bar{height:7px;background:#edf0f5;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#39b98c,#e7bb4c)}.log{height:180px;overflow:auto;font-size:12px;line-height:1.65;color:#536176;background:#f7f9fc;padding:10px;border-radius:12px}.log div{padding:3px 0;border-bottom:1px solid #e9eef5}.turnbox{background:#edf4ff;border:1px solid #d9e7ff;border-radius:14px;padding:12px}.turnbox strong{display:block;margin-bottom:4px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.modal{position:fixed;inset:0;background:#15223888;display:grid;place-items:center;padding:18px;z-index:10}.dialog{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:24px;box-shadow:0 25px 80px #0003}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);line-height:1.7}.choice{display:grid;gap:9px;margin-top:16px}.choice button{text-align:left;padding:14px}.choice button b{display:block}.notice{font-size:12px;color:#7b8798;line-height:1.6;margin-top:12px}.result{font-size:22px;font-weight:900}.foot{font-size:11px;color:#8390a3;text-align:center;margin:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .wide{grid-column:1/-1}}@media(max-width:560px){.wrap{padding:12px}.panel{padding:13px}.home{margin:3vh auto;padding:25px 17px}.side{grid-template-columns:1fr}.side .wide{grid-column:auto}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">⚔ 戦闘<span>すごろく</span></div><div class="tag">FIGHTING SUGOROKU · MAP 01</div></div><div class="stats"><span class="pill" id="levelPill">Lv.1</span><span class="pill" id="xpPill">XP 0</span></div></header>
+<section id="home" class="panel home">
+<div style="font-size:52px">🎲 ⚔️ 🐉</div><div class="tag">ADVENTURE · BATTLE · GACHA</div><h1>運命の迷宮</h1><p>サイコロを振って進み、武器を集め、ライバルとの戦闘を勝ち抜こう。<br>分岐ルートの選択が勝敗を左右する！</p>
+<div class="actions"><button class="primary" id="startBtn">一人プレイを始める</button><button id="howBtn">遊び方</button></div><div class="stats"><span class="pill">現在 Lv.<b id="homeLevel">1</b></span><span class="pill">累計 XP <b id="homeXp">0</b></span><span class="pill">プレイ数 <b id="plays">0</b></span></div><div class="notice">試作版 Ver.0.1 · セーブデータはこのブラウザ内に保存されます。</div>
+</section>
+<section id="game" class="hidden">
+<div class="layout">
+<div class="panel board-panel"><div class="board-head"><div><h2>🗺 運命の迷宮</h2><div class="small">左上スタート → Y字分岐 → 円形ループ → 中央ゴール</div></div><span class="pill" id="phasePill">ゲーム中</span></div>
+<div class="board-scroll"><svg class="board" viewBox="0 0 1000 650" role="img" aria-label="運命の迷宮すごろくマップ">
+<path class="track" d="M92 78 C82 160 80 260 95 340 Q105 400 150 430 M150 430 C175 350 235 250 310 175 S440 115 485 155 Q520 190 500 265 M150 430 C245 420 280 335 360 300 S455 275 500 265 M500 265 C495 340 500 420 550 485 Q610 560 710 540 Q805 525 805 430 Q810 345 830 285"/>
+<path class="track" d="M830 285 C850 210 890 145 950 155 C1010 165 1035 235 1010 290 C990 340 930 355 880 325 C840 300 820 245 840 195" opacity=".0"/>
+<path class="track-edge" d="M92 78 C82 160 80 260 95 340 Q105 400 150 430 M150 430 C175 350 235 250 310 175 S440 115 485 155 Q520 190 500 265 M150 430 C245 420 280 335 360 300 S455 275 500 265 M500 265 C495 340 500 420 550 485 Q610 560 710 540 Q805 525 805 430 Q810 345 830 285"/>
+<circle cx="900" cy="175" r="112" fill="#edf3ff" stroke="#aebed0" stroke-width="3"/><circle cx="900" cy="175" r="87" fill="none" stroke="#c8d8ee" stroke-width="2" stroke-dasharray="5 5"/><text x="900" y="171" text-anchor="middle" font-size="25" font-weight="950" fill="#35547d">GOAL</text><text x="900" y="193" text-anchor="middle" font-size="11" fill="#607895">中央ゴール</text>
+<g id="nodes"></g><g id="pawns"></g>
+<text x="48" y="49" font-size="15" font-weight="900" fill="#35547d">START</text><text x="170" y="475" font-size="12" font-weight="900" fill="#8b55a5">Y字分岐</text><text x="535" y="245" font-size="12" font-weight="900" fill="#477fe8">合流</text><text x="720" y="590" font-size="12" fill="#718198">円形ループ入口</text>
+</svg></div><div class="notice">マスを選ぶときは分岐地点でルートを選択します。円形エリアは時計回りに進み、ゴールマスで順位が確定します。</div></div>
+<aside class="side">
+<div class="panel"><h3>👥 プレイヤー</h3><div id="players"></div></div>
+<div class="panel"><div class="turnbox"><strong id="turnTitle">あなたのターン</strong><div class="small" id="turnDesc">サイコロを振って進もう。</div><div class="controls"><button class="primary" id="rollBtn">🎲 サイコロを振る</button><button id="attackBtn" class="gold" disabled>⚔ 攻撃</button></div></div><div id="actionInfo" class="small" style="margin-top:10px">準備完了！</div></div>
+<div class="panel"><h3>🎒 装備・状態</h3><div id="inventory" class="small">武器：素手（AT 0.5）</div></div>
+<div class="panel wide"><h3>📜 ゲームログ</h3><div id="log" class="log"></div><div class="controls"><button id="homeBtn">ホームへ戻る</button><button id="resetBtn" class="danger">最初から</button></div></div>
+</aside></div></section>
+<div class="foot">Fighting Sugoroku · Prototype 0.1 · セーブデータは端末内保存</div>
+</div>
+<div id="modal" class="modal hidden"><div class="dialog"><h2 id="modalTitle">お知らせ</h2><p id="modalText"></p><div id="modalChoices" class="choice"></div><div class="controls"><button id="modalClose">閉じる</button></div></div></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const weapons={
+ "ドラゴンソード":{at:6.5,desc:"強力な通常攻撃"},
+ "ウィザースタッフ":{at:2.5,desc:"射程3マス・2ターンのスリップダメージ"},
+ "ダークアックス":{at:4,desc:"勝利時に偶数が出ると追加5ダメージ"},
+ "鉄の剣":{at:3,desc:"通常攻撃"},
+ "石の剣":{at:2.5,desc:"通常攻撃"},
+ "木の剣":{at:2,desc:"通常攻撃"}
+};
+const gacha={infinity:["ドラゴンソード","ウィザースタッフ","ダークアックス","HP+1"],3:["ドラゴンソード","鉄の剣","石の剣","木の剣"],2:["鉄の剣","石の剣","木の剣","なし"],1:["石の剣","木の剣","なし","なし"]};
+const coords=[
+[92,78,"START"],[88,145,""],[82,215,"L1"],[87,285,""],[105,360,"L2"],[150,430,"FORK"],
+[180,350,""],[225,275,"L1"],[280,205,""],[350,150,"L2"],[425,140,""],[480,190,"MERGE"],
+[500,270,""],[500,345,"L3"],[505,420,""],[550,485,""],[625,535,"L2"],[710,540,""],[780,500,"L3"],[805,425,""],[810,350,""],
+[830,285,""],[850,100,""],[950,65,"L3"],[1000,130,""],[1010,220,""],[980,300,""],[900,330,""],[840,275,"GOAL"]
+];
+const upper=[coords[5],coords[6],coords[7],coords[8],coords[9],coords[10],coords[11]];
+const lower=[coords[5],[205,420,""],[265,365,"L2"],[335,320,""],[410,290,"L3"],[465,280,""],coords[11]];
+const pre=coords.slice(0,6),post=coords.slice(12,22),ring=[[850,100,""],[950,65,"L3"],[1000,130,""],[1010,220,""],[980,300,""],[900,330,""],[840,275,"GOAL"]];
+let players=[],turn=0,phase="home",pendingTarget=null,turnMoved=false,rankings=[];
+let save={xp:0,level:1,plays:0,wins:0};
+try{save={...save,...JSON.parse(localStorage.getItem("fs_save")||"{}")}}catch(e){}
+function saveData(){localStorage.setItem("fs_save",JSON.stringify(save));updateHome()}
+function updateHome(){$("levelPill").textContent="Lv."+save.level;$("xpPill").textContent="XP "+save.xp;$("homeLevel").textContent=save.level;$("homeXp").textContent=save.xp;$("plays").textContent=save.plays}
+function levelUp(){let lv=1;let need=10;while(save.xp>=need){lv++;need+=lv*10}if(lv>save.level){save.level=lv;log("🎉 レベルアップ！ Lv."+lv+" になった！")} }
+function makePath(route){return [...pre,...(route==="upper"?upper.slice(1):lower.slice(1)),...post,...ring]}
+function newGame(){players=[{id:0,name:"あなた",human:true,hp:10,weapon:null,pos:0,route:null,alive:true,done:false,slip:0,color:"#3978e8",path:null},{id:1,name:"NPC・レオン",human:false,hp:10,weapon:null,pos:0,route:null,alive:true,done:false,slip:0,color:"#e06a57",path:null},{id:2,name:"NPC・ミナ",human:false,hp:10,weapon:null,pos:0,route:null,alive:true,done:false,slip:0,color:"#27a47d",path:null}];turn=0;phase="game";rankings=[];players.forEach(p=>p.path=makePath("upper"));$("home").classList.add("hidden");$("game").classList.remove("hidden");$("log").innerHTML="";log("🎮 運命の迷宮に出発！全員HP10、武器は素手。");render();nextTurn()}
+function log(s){let d=document.createElement("div");d.textContent=s;$("log").prepend(d)}
+function showModal(title,text,choices=[],close=true){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalChoices").innerHTML="";choices.forEach(c=>{let b=document.createElement("button");b.innerHTML=c.label;b.onclick=()=>{hideModal();c.action()};$("modalChoices").append(b)});$("modalClose").classList.toggle("hidden",!close);$("modal").classList.remove("hidden")}
+function hideModal(){$("modal").classList.add("hidden")}
+function render(){renderNodes();renderPlayers();renderPawns();$("phasePill").textContent=phase==="game"?"ゲーム中":"終了";let p=players[turn];if(p){$("turnTitle").textContent=p.name+" のターン";$("turnDesc").textContent=p.done?"順位確定":p.alive?"サイコロを振って進もう":"観戦中";$("rollBtn").disabled=!p.human||!p.alive||p.done||turnMoved;$("attackBtn").disabled=!p.human||!p.alive||p.done||!nearbyTarget(p);$("inventory").textContent="武器："+(p.weapon||"素手")+"（AT "+(p.weapon?weapons[p.weapon].at:0.5)+"）"+(p.slip?" · スリップ残り"+p.slip+"ターン":"")} }
+function renderNodes(){let g=$("nodes");g.innerHTML="";let seen=new Set();let all=[...coords,...lower.slice(1,-1)];all.forEach((c,i)=>{let x=c[0],y=c[1],label=c[2];let key=x+","+y;if(seen.has(key))return;seen.add(key);let cls=label==="L1"?"l1":label==="L2"?"l2":label==="L3"?"l3":label==="FORK"?"fork":label==="GOAL"?"goal":(x>830?"loop":"normal");let circle=document.createElementNS("http://www.w3.org/2000/svg","circle");circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",label==="START"||label==="GOAL"?17:13);circle.setAttribute("class","node "+cls);g.append(circle);if(label){let t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y+1);t.setAttribute("class","node-label");t.textContent=label==="START"?"S":label==="GOAL"?"G":label==="FORK"?"Y":label.replace("L","L");g.append(t)}})}
+function renderPlayers(){let box=$("players");box.innerHTML="";players.forEach((p,i)=>{let d=document.createElement("div");d.className="player"+(i===turn?" active":"");let w=p.weapon||"素手";d.innerHTML='<div class="p-row"><span class="p-name">'+p.name+(p.done?' 🏁':!p.alive?' 👀':'')+'</span><span class="hp">♥ '+Math.max(0,p.hp).toFixed(1)+'</span></div><div class="small">'+w+' · '+(p.done?rankings.indexOf(p)+1+"位":!p.alive?"観戦中":"マス "+(p.pos+1))+'</div><div class="bar"><i style="width:'+Math.max(0,p.hp*10)+'%"></i></div>';box.append(d)})}
+function renderPawns(){let g=$("pawns");g.innerHTML="";players.forEach((p,i)=>{if(!p.alive&&!p.done)return;let c=p.path?.[p.pos]||coords[0];let x=c[0]+(i-1)*9,y=c[1]+(i-1)*8;let a=document.createElementNS("http://www.w3.org/2000/svg","circle");a.setAttribute("cx",x);a.setAttribute("cy",y);a.setAttribute("r",9);a.setAttribute("fill",p.color);a.setAttribute("class","pawn");g.append(a);let t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y+3.5);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","9");t.setAttribute("font-weight","900");t.setAttribute("fill","white");t.textContent=i===0?"自":i;g.append(t)})}
+function alivePlayers(){return players.filter(p=>p.alive&&!p.done)}
+function nextTurn(){if(phase!=="game")return;let tries=0;while((!players[turn].alive||players[turn].done)&&tries++<players.length)turn=(turn+1)%players.length;if(!alivePlayers().length){finishGame();return}turnMoved=false;render();let p=players[turn];if(p.human){$("actionInfo").textContent="あなたの番です。サイコロを振ってください。"}else{ $("actionInfo").textContent=p.name+" が考えています…";setTimeout(()=>npcTurn(p),650)}}
+function roll(){return Math.floor(Math.random()*6)+1}
+function chooseRoute(p,route){p.route=route;p.path=makePath(route);log(p.name+" は"+(route==="upper"?"安全な上ルート":"危険な下ルート")+"を選択！");turnMoved=true;render();if(!p.human)setTimeout(()=>endTurn(p),500);else{$("actionInfo").textContent="ルートを選択しました。ターン終了です。"}}
+function move(p,n){let path=p.path||makePath("upper");let next=Math.min(path.length-1,p.pos+n);p.pos=next;log("🎲 "+p.name+" は "+n+" マス進んだ。");let c=path[p.pos];if(p.pos===5&&!p.route){if(p.human){showModal("Y字分岐！","進むルートを選んでください。上は安全、下は危険ですが報酬が豪華です。",[{label:"🌿 上ルート：安全・控えめな報酬",action:()=>chooseRoute(p,"upper")},{label:"🔥 下ルート：危険・豪華な報酬",action:()=>chooseRoute(p,"lower")}],false)}else chooseRoute(p,Math.random()<.5?"upper":"lower");return}
+processTile(p,c);if(p.pos>=path.length-1){p.done=true;p.alive=false;rankings.push(p);log("🏁 "+p.name+" がゴール！ "+rankings.length+"位！");if(p.human){save.xp+=30;save.wins++;save.plays++;levelUp();saveData();showModal("ゴール！","あなたは"+rankings.length+"位でゴールしました。XP +30！",[{label:"結果を見る",action:()=>{render();nextTurn()}}]);return}else{save.xp+=5;levelUp();saveData()}}
+render();if(p.human){turnMoved=true;let target=nearbyTarget(p);if(target){$("actionInfo").textContent=target.name+" が近くにいます。「攻撃」を押すか、ターンを終了できます。";$("attackBtn").disabled=false}else $("actionInfo").textContent="移動完了。ターンを終了してください。";$("rollBtn").disabled=true}else setTimeout(()=>{let target=nearbyTarget(p);if(target)fight(p,target);endTurn(p)},450)}
+function processTile(p,c){let type=c[2];if(type==="L1"||type==="L2"||type==="L3"){let table=type==="L1"?gacha[1]:type==="L2"?gacha[2]:gacha[3];if(type==="L3"&&save.level>=99)table=gacha.infinity;let n=roll()%4;let prize=table[n];log("🎰 "+p.name+" がレベル"+type.slice(1)+"ガチャ！ 出目 "+(n+1)+" → "+prize);if(prize==="HP+1")p.hp+=1;else if(prize!=="なし"){p.weapon=prize;log("⚔ "+p.name+" は "+prize+" を入手！")}}if(type==="GOAL"){}if(c[0]>200&&c[0]<500&&c[1]>350&&p.route==="lower"&&Math.random()<.22){p.hp=Math.max(0,p.hp-1);log("⚠ "+p.name+" は危険ルートの罠でHP-1");if(p.hp<=0)eliminate(p)}}
+function nearbyTarget(p){return players.find(q=>q!==p&&q.alive&&!q.done&&distance(p,q)<= (p.weapon==="ウィザースタッフ"?3:1))}
+function distance(a,b){if(a.route&&b.route&&a.route!==b.route&&a.pos<12&&b.pos<12)return 99;return Math.abs(a.pos-b.pos)}
+function fight(a,b){if(!a.alive||!b.alive)return;let da=roll(),db=roll();log("⚔ "+a.name+" vs "+b.name+"："+da+" 対 "+db);if(da>db){let dmg=a.weapon?weapons[a.weapon].at:.5;if(a.weapon==="ダークアックス"){let extra=roll();log("🪓 ダークアックス追加判定："+extra);if(extra%2===0)dmg+=5}b.hp=Math.max(0,b.hp-dmg);log("💥 "+a.name+" の勝利！ "+b.name+" に "+dmg+" ダメージ");if(a.weapon==="ウィザースタッフ"){b.slip=2;log("☠ スリップ効果！次の2ターン終了時に0.5ダメージ") }if(b.hp<=0)eliminate(b)}else log("攻撃失敗。ダメージなし。");render()}
+function eliminate(p){p.alive=false;p.done=true;rankings.push(p);log("💀 "+p.name+" は脱落。"+rankings.length+"位（観戦）");if(p.human){save.plays++;saveData();showModal("脱落しました","HPが0になりました。観戦モードに移行します。",[{label:"観戦を続ける",action:()=>{render();nextTurn()}}])}}
+function endTurn(p){if(p.slip>0&&p.alive){p.hp=Math.max(0,p.hp-.5);p.slip--;log("☠ "+p.name+" はスリップダメージ0.5。残り"+p.slip+"ターン");if(p.hp<=0)eliminate(p)}turn=(turn+1)%players.length;render();if(alivePlayers().length)nextTurn();else finishGame()}
+function npcTurn(p){if(phase!=="game"||turn!==p.id)return;if(p.pos===5&&!p.route){chooseRoute(p,Math.random()<.5?"upper":"lower");return}let n=roll();move(p,n)}
+function finishGame(){phase="end";$("phasePill").textContent="終了";$("rollBtn").disabled=true;let place=rankings.findIndex(p=>p.id===0)+1;let message=place? "あなたの順位："+place+"位":"ゲーム終了";showModal("ゲーム終了",message+"\nXPを獲得しました。",[{label:"ホームへ戻る",action:()=>{phase="home";$("game").classList.add("hidden");$("home").classList.remove("hidden");updateHome()}}],false)}
+$("startBtn").onclick=newGame;$("rollBtn").onclick=()=>{let p=players[turn];if(!p||!p.human||turnMoved)return;move(p,roll())};$("attackBtn").onclick=()=>{let p=players[turn],t=nearbyTarget(p);if(t){fight(p,t);$("attackBtn").disabled=true;$("actionInfo").textContent="戦闘終了。ターンを終了してください。"}};
+$("howBtn").onclick=()=>showModal("遊び方","サイコロを振って進み、ガチャマスに止まると武器を獲得できます。同じマス・隣接マスの相手とは戦闘。ウィザースタッフは3マス以内を攻撃できます。HP0で脱落し観戦へ。ゴール順・脱落順で順位が決まります。",[]);
+$("homeBtn").onclick=()=>{if(confirm("ホームに戻りますか？進行中のゲームは終了します。")){$("game").classList.add("hidden");$("home").classList.remove("hidden");phase="home";updateHome()}};
+$("resetBtn").onclick=()=>{if(confirm("ゲームを最初からやり直しますか？"))newGame()};
+$("modalClose").onclick=hideModal;updateHome();
+})();
+</script>
+</body></html>
