@@ -71,7 +71,7 @@ function render(){renderNodes();renderPlayers();renderPawns();$("phasePill").tex
 function renderNodes(){
 let g=$("nodes");g.innerHTML="";
 let routes=[densify([...pre,...upper.slice(1),...post,...ring]),densify([...pre,...lower.slice(1),...post,...ring])];
-let ns="http://www.w3.org/2000/svg";
+let ns="http://www.w3.org/2000/svg";let names={START:"START",GOAL:"GOAL",FORK:"分岐",MERGE:"合流",L1:"レベル1",L2:"レベル2",L3:"レベル3",PLUS1:"1マス進む",BACK1:"1マス戻る",LOOP:"ループ",NORMAL:"通常"};
 routes.forEach((path,ri)=>{
  for(let i=0;i<path.length-1;i++){
   let a=path[i],b=path[i+1],prev=path[Math.max(0,i-1)],next=path[Math.min(path.length-1,i+2)];
@@ -84,7 +84,6 @@ routes.forEach((path,ri)=>{
   poly.setAttribute("class","tile "+cls);g.append(poly);
   let tx=(a[0]+b[0])/2,ty=(a[1]+b[1])/2;
   let txt=document.createElementNS(ns,"text");txt.setAttribute("x",tx);txt.setAttribute("y",ty);txt.setAttribute("class","tile-label");
-  let names={START:"START",GOAL:"GOAL",FORK:"分岐",MERGE:"合流",L1:"レベル1",L2:"レベル2",L3:"レベル3",PLUS1:"1マス進む",BACK1:"1マス戻る",LOOP:"ループ",NORMAL:"通常"};
   txt.textContent=names[label]||label;g.append(txt);
  }
  let z=path[path.length-1],y=path[path.length-2],dx=z[0]-y[0],dy=z[1]-y[1],ln=Math.hypot(dx,dy)||1,nx=-dy/ln*22,ny=dx/ln*22,tx=dx/ln*12,ty=dy/ln*12;
